@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Game - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Sudoku Master</h1>
+            <div class="user-info">
+                <span>{{ user.email }}</span>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="welcome-section">
+                <h2>Welcome Back!</h2>
+                <p>Challenge yourself with 5 difficulty levels</p>
+            </div>
+            
+            <div class="stats-section">
+                <h3>Your Progress</h3>
+                <div id="stats-container" class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" id="completed-count">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="best-time">--:--</span>
+                        <span class="stat-label">Best Time</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-section">
+                <a href="{{ url_for('levels') }}" class="btn-play">Start Playing</a>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

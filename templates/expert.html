@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku - Expert</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>Expert Sudoku</h1>
+                <a href="{{ url_for('levels') }}" class="btn-back">← Levels</a>
+            </div>
+            <div class="header-right">
+                <div class="difficulty-selector">
+                    <button id="expertBtn" class="difficulty-btn active">Expert</button>
+                    <button id="extremeBtn" class="difficulty-btn">Extreme</button>
+                </div>
+                <div class="timer">Time: <span id="timer">00:00</span></div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="game-container">
+                <div id="sudoku-grid" class="sudoku-grid"></div>
+                
+                <div class="controls">
+                    <button id="newGameBtn" class="btn-control">New Game</button>
+                    <button id="validateBtn" class="btn-control">Validate</button>
+                    <button id="resetBtn" class="btn-control">Reset</button>
+                    <button id="submitBtn" class="btn-control btn-primary">Submit</button>
+                </div>
+                
+                <div id="message" class="message"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        let DIFFICULTY = 'expert';
+    </script>
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+    <script>
+        // Expert page specific logic
+        document.getElementById('expertBtn').addEventListener('click', function() {
+            DIFFICULTY = 'expert';
+            document.getElementById('expertBtn').classList.add('active');
+            document.getElementById('extremeBtn').classList.remove('active');
+            startNewGame();
+        });
+        
+        document.getElementById('extremeBtn').addEventListener('click', function() {
+            DIFFICULTY = 'extreme';
+            document.getElementById('extremeBtn').classList.add('active');
+            document.getElementById('expertBtn').classList.remove('active');
+            startNewGame();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Game - Select Level</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/levels.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Select Difficulty</h1>
+            <a href="{{ url_for('home') }}" class="btn-back">← Back to Home</a>
+        </header>
+        
+        <main>
+            <div class="levels-grid">
+                <a href="{{ url_for('easy') }}" class="level-card easy">
+                    <div class="level-icon">😊</div>
+                    <h2>Easy</h2>
+                    <p>Perfect for beginners</p>
+                    <span class="level-info">30-35 cells filled</span>
+                </a>
+                
+                <a href="{{ url_for('medium') }}" class="level-card medium">
+                    <div class="level-icon">🤔</div>
+                    <h2>Medium</h2>
+                    <p>Moderate challenge</p>
+                    <span class="level-info">36-45 cells filled</span>
+                </a>
+                
+                <a href="{{ url_for('hard') }}" class="level-card hard">
+                    <div class="level-icon">😰</div>
+                    <h2>Hard</h2>
+                    <p>For experienced players</p>
+                    <span class="level-info">46-53 cells filled</span>
+                </a>
+                
+                <a href="{{ url_for('expert') }}" class="level-card expert">
+                    <div class="level-icon">🔥</div>
+                    <h2>Expert</h2>
+                    <p>Ultimate challenge</p>
+                    <span class="level-info">Expert & Extreme modes</span>
+                </a>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/levels.js') }}"></script>
+</body>
+</html>

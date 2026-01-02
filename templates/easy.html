@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku - Easy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>Easy Sudoku</h1>
+                <a href="{{ url_for('levels') }}" class="btn-back">← Levels</a>
+            </div>
+            <div class="header-right">
+                <div class="timer">Time: <span id="timer">00:00</span></div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="game-container">
+                <div id="sudoku-grid" class="sudoku-grid"></div>
+                
+                <div class="controls">
+                    <button id="newGameBtn" class="btn-control">New Game</button>
+                    <button id="validateBtn" class="btn-control">Validate</button>
+                    <button id="resetBtn" class="btn-control">Reset</button>
+                    <button id="submitBtn" class="btn-control btn-primary">Submit</button>
+                </div>
+                
+                <div id="message" class="message"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        const DIFFICULTY = 'easy';
+    </script>
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
